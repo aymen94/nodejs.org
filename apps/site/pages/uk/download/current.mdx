@@ -1,31 +1,55 @@
 ---
 layout: download
-title: Завантажити Node.js®
+title: Завантаження Node.js®
 ---
 
 <section>
+
 Отримати Node.js® <Release.VersionDropdown /> для <Release.OperatingSystemDropdown /> за допомогою <Release.InstallationMethodDropdown /> з <Release.PackageManagerDropdown />
 
 <Release.ReleaseCodeBox />
 
 <Release.Provider>
-  Або отримайте збудований Node.js® для <Release.OperatingSystemDropdown /> з архітектурою <Release.PlatformDropdown />.
 
-  <Release.PrebuiltDownloadButtons />
+Отримати збудований Node.js® для <Release.OperatingSystemDropdown /> з архітектурою <Release.PlatformDropdown />.
+
+<Release.PrebuiltDownloadButtons />
+
 </Release.Provider>
+
 </section>
 
 <section>
-Читайте <Release.ChangelogLink>список змін</Release.ChangelogLink> цієї версії.
 
-Читайте <Release.BlogPostLink>публікацію в блозі</Release.BlogPostLink> про цю версію.
+Читайте <Release.ChangelogLink>список змін</Release.ChangelogLink> або <Release.BlogPostLink>публікацію в блозі</Release.BlogPostLink> про цю версію.
+
+Дізнайтеся більше про [релізи Node.js](/about/previous-releases), у тому числі про розклад релізів та статус підтримки.
 
 Дізнайтеся, як <LinkWithArrow href="https://github.com/nodejs/node#verifying-binaries">перевірити</LinkWithArrow> підписані SHASUMS.
 
-Дізнайтеся, як <LinkWithArrow href="https://github.com/nodejs/node/blob/main/BUILDING.md#building-nodejs-on-supported-platforms">зібрати Node.js</LinkWithArrow> із вихідного коду.
+На Windows за можливості використовуйте інсталятор `.msi`
+для системних інсталяцій. Якщо ж ви для системних інсталяцій
+використовуєте архів `.zip` або `.7z`, видобудьте Node.js у директорію,
+яка закрита для запису для недовірених користувачів.
+Також не залишайте ті дозволи, які дають можливість іншим
+автентифікованим користувачам створювати та змінювати файли в ній.
 
-Перегляньте наші <LinkWithArrow href="https://nodejs.org/download/nightly/">нічні</LinkWithArrow> бінарні файли,
-усі <Link href="/about/previous-releases#looking-for-latest-release-of-a-version-branch">попередні релізи</Link> чи
+Шукаєте вихідний код Node.js? Завантажте підписаний tar-архів із <Release.DownloadLink kind="source">вихідним кодом Node.js</Release.DownloadLink>.
 
-<LinkWithArrow href="https://unofficial-builds.nodejs.org/download/">неофіційні</LinkWithArrow> бінарні файли для інших платформ.
+Перегляньте наші <LinkWithArrow href="https://nodejs.org/download/nightly/">нічні</LinkWithArrow> бінарні файли, усі <Link href="/download/archive/current">попередні релізи</Link> чи <LinkWithArrow href="https://unofficial-builds.nodejs.org/download/">неофіційні</LinkWithArrow> бінарні файли для інших платформ.
+
+</section>
+
+---
+
+<section className="mt-3">
+  <h2 className="text-center">Нас підтримують наступні партнери:</h2>
+
+  <span className="text-center">
+    Ми можемо надавати завантаження Node.js та обслуговувати нашу інфраструктуру
+    завдяки підтримці цих партнерів <Link href="/about/partners">і не тільки</Link>.
+  </span>
+  <div className="mt-4">
+    <PartnersList size="large" category="infrastructure" length={3} sort="weight" />
+  </div>
 </section>

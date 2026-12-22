@@ -1,60 +1,42 @@
 'use strict';
-
-import withNextIntl from 'next-intl/plugin';
+import platformConfig from '#platform/next.config.mjs';
+import createNextIntlPlugin from 'next-intl/plugin';
 
 import { BASE_PATH, ENABLE_STATIC_EXPORT } from './next.constants.mjs';
 import { redirects, rewrites } from './next.rewrites.mjs';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // We don't use trailing slashes on URLs from the Node.js Website
-  trailingSlash: false,
+  // Full Support of React 18 SSR and Streaming
+  reactCompiler: true,
   // We don't want to redirect with trailing slashes
   skipTrailingSlashRedirect: true,
   // We allow the BASE_PATH to be overridden in case that the Website
   // is being built on a subdirectory (e.g. /nodejs-website)
   basePath: BASE_PATH,
-  // Vercel/Next.js Image Optimization Settings
   images: {
     // We disable image optimisation during static export builds
     unoptimized: ENABLE_STATIC_EXPORT,
     // We add it to the remote pattern for the static images we use from multiple sources
     // to be marked as safe sources (these come from Markdown files)
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'avatars.githubusercontent.com',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'bestpractices.coreinfrastructure.org',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'raw.githubusercontent.com',
-        port: '',
-        pathname: '/nodejs/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'user-images.githubusercontent.com',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'website-assets.oramasearch.com',
-        port: '',
-        pathname: '/**',
-      },
+      'https://avatars.githubusercontent.com/**',
+      'https://bestpractices.coreinfrastructure.org/**',
+      'https://raw.githubusercontent.com/nodejs/**',
+      'https://user-images.githubusercontent.com/**',
+    ].map(url => new URL(url)),
+  },
+  serverExternalPackages: ['twoslash'],
+  outputFileTracingIncludes: {
+    // Twoslash needs TypeScript declarations to function, and, by default, Next.js
+    // strips them for brevity. Therefore, they must be explicitly included.
+    '/*': [
+      '../../node_modules/.pnpm/typescript@*/node_modules/typescript/lib/*.d.ts',
+      './node_modules/@types/node/**/*',
     ],
   },
   // On static export builds we want the output directory to be "build"
-  distDir: ENABLE_STATIC_EXPORT ? 'build' : '.next',
+  distDir: ENABLE_STATIC_EXPORT ? 'build' : undefined,
   // On static export builds we want to enable the export feature
   output: ENABLE_STATIC_EXPORT ? 'export' : undefined,
   // This configures all the Next.js rewrites, which are used for rewriting internal URLs into other internal Endpoints
@@ -65,11 +47,15 @@ const nextConfig = {
   // We don't want to run Type Checking on Production Builds
   // as we already check it on the CI within each Pull Request
   typescript: { ignoreBuildErrors: true },
-  // We don't want to run ESLint Checking on Production Builds
-  // as we already check it on the CI within each Pull Request
-  // we also configure ESLint to run its lint checking on all files (next lint)
-  eslint: { dirs: ['.'], ignoreDuringBuilds: true },
+  // Enable statically typed links
+  // @see https://nextjs.org/docs/app/api-reference/config/typescript#statically-typed-links
+  typedRoutes: true,
+  // Disable AGENTS.md generation
+  agentRules: false,
+  // Experimental Flags
   experimental: {
+    // Disable dev/build upgrade reminders
+    agentUpgrade: false,
     // Ensure that server-side code is also minified
     serverMinification: true,
     // Use Workers and Threads for webpack compilation
@@ -84,19 +70,20 @@ const nextConfig = {
       '@radix-ui/react-accessible-icon',
       '@radix-ui/react-dropdown-menu',
       '@radix-ui/react-label',
-      '@radix-ui/react-scroll-area',
       '@radix-ui/react-select',
-      '@radix-ui/react-slot',
       '@radix-ui/react-tabs',
-      '@radix-ui/react-toast',
       '@radix-ui/react-tooltip',
+      '@radix-ui/react-avatar',
       '@orama/highlight',
       '@orama/react-components',
-      '@heroicons/react',
       'tailwindcss',
       'shiki',
     ],
+    // Faster Development Servers with Turbopack
+    turbopackFileSystemCacheForDev: true,
   },
 };
 
-export default withNextIntl('./i18n.tsx')(nextConfig);
+const withNextIntl = createNextIntlPlugin('./i18n.tsx');
+
+export default withNextIntl({ ...nextConfig, ...platformConfig });

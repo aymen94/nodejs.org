@@ -1,23 +1,32 @@
-import type { FC, PropsWithChildren } from 'react';
+import Article from '@node-core/ui-components/Containers/Article';
 
-import WithMetaBar from '@/components/withMetaBar';
-import WithNavBar from '@/components/withNavBar';
-import WithSidebar from '@/components/withSidebar';
-import ArticleLayout from '@/layouts/Article';
+import CarbonTopBar from '#site/components/CarbonAds/TopBar';
+import Footer from '#site/components/Footer';
+import MetaBar from '#site/components/MetaBar';
+import NavBar from '#site/components/NavBar';
+import Sidebar from '#site/components/Sidebar';
+
+import type { FC, PropsWithChildren } from 'react';
 
 const ArticlePageLayout: FC<PropsWithChildren> = ({ children }) => (
   <>
-    <WithNavBar />
+    <NavBar />
 
-    <ArticleLayout>
-      <WithSidebar navKeys={[]} />
+    <Article>
+      <Sidebar navKeys={[]} />
 
       <div>
-        <main>{children}</main>
+        <main id="main" tabIndex={-1}>
+          <CarbonTopBar />
 
-        <WithMetaBar />
+          {children}
+        </main>
+
+        <MetaBar />
       </div>
-    </ArticleLayout>
+    </Article>
+
+    <Footer />
   </>
 );
 

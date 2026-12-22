@@ -1,23 +1,30 @@
 {
   "name": "@node-core/website-i18n",
+  "version": "2.0.3",
   "type": "module",
-  ".": {
-    "types": "./dist/index.d.mts",
-    "default": "./lib/index.mjs"
+  "exports": {
+    "./*": [
+      "./src/*",
+      "./src/*.d.ts",
+      "./src/*.mjs",
+      "./src/*.json"
+    ],
+    ".": "./src/index.mjs"
   },
-  "main": "./lib/index.mjs",
-  "module": "./lib/index.mjs",
-  "types": "./dist/index.d.mts",
-  "files": [
-    "locales"
-  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nodejs/nodejs.org",
+    "directory": "packages/i18n"
+  },
+  "main": "./src/index.mjs",
+  "module": "./src/index.mjs",
   "scripts": {
-    "build": "tsc --declaration --emitDeclarationOnly",
-    "lint:js": "eslint \"**/*.{js,mjs,ts}\""
+    "lint": "node --run lint:js",
+    "lint:fix": "node --run lint:js:fix",
+    "lint:js": "eslint \"**/*.{js,mjs,ts}\"",
+    "lint:js:fix": "node --run lint:js -- --fix"
   },
   "devDependencies": {
-    "eslint-import-resolver-typescript": "~3.7.0",
-    "typescript": "~5.7.2",
-    "typescript-eslint": "~8.19.0"
+    "typescript": "catalog:"
   }
 }

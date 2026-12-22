@@ -34,17 +34,22 @@ const downloadOptions = [
   {
     title: 'macOS Apple Silicon 64-bit Binary',
     templateUrl:
-      'https://nodejs.org/dist/v%version%/node-v%version%-darwin-arm64.tar.gz',
+      'https://nodejs.org/dist/v%version%/node-v%version%-darwin-arm64.tar.xz',
   },
   {
     title: 'macOS Intel 64-bit Binary',
     templateUrl:
-      'https://nodejs.org/dist/v%version%/node-v%version%-darwin-x64.tar.gz',
+      'https://nodejs.org/dist/v%version%/node-v%version%-darwin-x64.tar.xz',
   },
   {
     title: 'Linux 64-bit Binary',
     templateUrl:
       'https://nodejs.org/dist/v%version%/node-v%version%-linux-x64.tar.xz',
+  },
+  {
+    title: 'Linux 64-bit MUSL Binary',
+    templateUrl:
+      'https://nodejs.org/dist/v%version%/node-v%version%-linux-x64-musl.tar.xz',
   },
   {
     title: 'Linux PPC LE 64-bit Binary',
@@ -73,7 +78,7 @@ const downloadOptions = [
   },
   {
     title: 'Source Code',
-    templateUrl: 'https://nodejs.org/dist/v%version%/node-v%version%.tar.gz',
+    templateUrl: 'https://nodejs.org/dist/v%version%/node-v%version%.tar.xz',
   },
 ];
 
@@ -85,13 +90,21 @@ const resolveUrl = (item, version) => {
 const resolveDownloads = version => {
   let downloads = downloadOptions;
 
-  if (semVer.satisfies(version, '< 16.0.0')) {
+  const satisfies = range =>
+    semVer.satisfies(version, range, { includePrerelease: true });
+
+  if (satisfies('< 16.0.0')) {
     downloads = downloads.filter(
       ver => ver.title !== 'macOS Apple Silicon 64-bit Binary'
     );
   }
+  if (satisfies('>= 27.0.0-alpha')) {
+    downloads = downloads.filter(
+      ver => ver.title !== 'macOS Intel 64-bit Binary'
+    );
+  }
 
-  if (semVer.satisfies(version, '< 19.9.0')) {
+  if (satisfies('< 19.9.0')) {
     downloads = downloads.filter(
       ver =>
         ver.title !== 'Windows ARM 64-bit Installer' &&
@@ -99,12 +112,16 @@ const resolveDownloads = version => {
     );
   }
 
-  if (semVer.satisfies(version, '>= 23.0.0')) {
+  if (satisfies('>= 23.0.0')) {
     downloads = downloads.filter(
       ver =>
         ver.title !== 'Windows 32-bit Installer' &&
         ver.title !== 'Windows 32-bit Binary'
     );
+  }
+
+  if (satisfies('>= 24.0.0')) {
+    downloads = downloads.filter(ver => ver.title !== 'ARMv7 32-bit Binary');
   }
 
   return downloads;

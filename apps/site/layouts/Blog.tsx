@@ -1,35 +1,45 @@
-import { getTranslations } from 'next-intl/server';
-import type { FC } from 'react';
+import { useTranslations } from 'next-intl';
 
-import { getClientContext } from '@/client-context';
-import BlogHeader from '@/components/Blog/BlogHeader';
-import WithBlogCategories from '@/components/withBlogCategories';
-import WithFooter from '@/components/withFooter';
-import WithNavBar from '@/components/withNavBar';
-import getBlogData from '@/next-data/blogData';
-import type { BlogCategory } from '@/types';
+import { getClientContext } from '#site/client-context';
+import BlogHeader from '#site/components/Blog/BlogHeader';
+import BlogCategories from '#site/components/BlogCategories';
+import CarbonTopBar from '#site/components/CarbonAds/TopBar';
+import Footer from '#site/components/Footer';
+import NavBar from '#site/components/NavBar';
+import { getBlogData } from '#site/util/blog';
+
+import type { BlogCategory } from '#site/types';
+import type { FC } from 'react';
 
 import styles from './layouts.module.css';
 
-const getBlogCategory = async (pathname: string) => {
+const getBlogCategory = (pathname: string) => {
   // pathname format can either be: /en/blog/{category}
   // or /en/blog/{category}/page/{page}
   // hence we attempt to interpolate the full /en/blog/{category}/page/{page}
   // and in case of course no page argument is provided we define it to 1
   // note that malformed routes can't happen as they are all statically generated
-  const [, , category = 'all', , page = 1] = pathname.split('/');
+  const [, , category = 'all', , page = 1] = pathname.split('/') as [
+    unknown,
+    unknown,
+    BlogCategory,
+    unknown,
+    number,
+  ];
 
-  const { posts, pagination } = await getBlogData(
-    category as BlogCategory,
-    Number(page)
-  );
+  const { posts, pagination } = getBlogData(category, Number(page));
 
-  return { category, posts, pagination, page: Number(page) };
+  return {
+    category,
+    posts,
+    pagination,
+    page: Number(page),
+  };
 };
 
-const BlogLayout: FC = async () => {
+const BlogLayout: FC = () => {
+  const t = useTranslations();
   const { pathname } = getClientContext();
-  const t = await getTranslations();
 
   const mapCategoriesToTabs = (categories: Array<BlogCategory>) =>
     categories.map(category => ({
@@ -38,30 +48,33 @@ const BlogLayout: FC = async () => {
       link: `/blog/${category}`,
     }));
 
-  const blogData = await getBlogCategory(pathname);
+  const blogData = getBlogCategory(pathname);
 
   return (
     <>
-      <WithNavBar />
+      <NavBar />
 
       <div className={styles.blogLayout}>
-        <main>
+        <main id="main" tabIndex={-1}>
+          <CarbonTopBar />
+
           <BlogHeader category={blogData.category} />
 
-          <WithBlogCategories
+          <BlogCategories
             blogData={blogData}
             categories={mapCategoriesToTabs([
               'all',
               'announcements',
               'release',
               'vulnerability',
+              'migrations',
               'events',
             ])}
           />
         </main>
       </div>
 
-      <WithFooter />
+      <Footer />
     </>
   );
 };

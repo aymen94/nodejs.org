@@ -1,6 +1,6 @@
 {
   "title": "Node.js",
-  "description": "Node.js® is a JavaScript runtime built on Chrome's V8 JavaScript engine.",
+  "description": "Node.js® is a free, open-source, cross-platform JavaScript runtime environment that lets developers create servers, web apps, command line tools and scripts.",
   "favicon": "/static/images/favicons/favicon.png",
   "accentColor": "#333",
   "twitter": {
@@ -28,21 +28,21 @@
   ],
   "websiteBanners": {
     "index": {
-      "startDate": "2025-01-21T03:00:00.000Z",
-      "endDate": "2025-01-28T03:00:00.000Z",
-      "text": "January Security Release is available",
-      "link": "https://nodejs.org/en/blog/vulnerability/january-2025-security-releases",
+      "startDate": "2026-12-09T00:00:00.000Z",
+      "endDate": "2026-12-16T00:00:00.000Z",
+      "text": "December Security Release is available",
+      "link": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
       "type": "warning"
     }
   },
   "websiteBadges": {
     "index": {
-      "startDate": "2024-11-01T00:00:00.000Z",
-      "endDate": "2024-12-31T00:00:00.000Z",
+      "startDate": "2026-08-17T00:00:00.000Z",
+      "endDate": "2026-09-18T00:00:00.000Z",
       "kind": "default",
-      "title": "Read",
-      "text": "Node.js Collab Summit Report",
-      "link": "https://nodejs.org/en/blog/events/collab-summit-2024-dublin"
+      "title": "Be Heard",
+      "text": "Take the Node.js User Survey 2026",
+      "link": "https://linuxfoundation.surveymonkey.com/r/nodejs-users-2026"
     }
   }
 }

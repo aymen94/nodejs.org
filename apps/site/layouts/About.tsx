@@ -1,29 +1,35 @@
-import type { FC, PropsWithChildren } from 'react';
+import Article from '@node-core/ui-components/Containers/Article';
 
-import WithBreadcrumbs from '@/components/withBreadcrumbs';
-import WithFooter from '@/components/withFooter';
-import WithMetaBar from '@/components/withMetaBar';
-import WithNavBar from '@/components/withNavBar';
-import WithSidebar from '@/components/withSidebar';
-import ArticleLayout from '@/layouts/Article';
+import Breadcrumbs from '#site/components/Breadcrumbs';
+import CarbonTopBar from '#site/components/CarbonAds/TopBar';
+import Footer from '#site/components/Footer';
+import MetaBar from '#site/components/MetaBar';
+import NavBar from '#site/components/NavBar';
+import Sidebar from '#site/components/Sidebar';
+
+import type { FC, PropsWithChildren } from 'react';
 
 const AboutLayout: FC<PropsWithChildren> = ({ children }) => (
   <>
-    <WithNavBar />
+    <NavBar />
 
-    <ArticleLayout>
-      <WithSidebar navKeys={['about', 'getInvolved']} />
+    <Article>
+      <Sidebar navKeys={['about', 'getInvolved']} />
 
       <div>
-        <main>{children}</main>
+        <main id="main" tabIndex={-1}>
+          <CarbonTopBar />
 
-        <WithMetaBar />
+          {children}
+        </main>
+
+        <MetaBar />
       </div>
 
-      <WithBreadcrumbs navKeys={['about', 'getInvolved']} />
-    </ArticleLayout>
+      <Breadcrumbs navKeys={['about', 'getInvolved']} />
+    </Article>
 
-    <WithFooter />
+    <Footer />
   </>
 );
 

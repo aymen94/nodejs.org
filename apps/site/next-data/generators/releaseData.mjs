@@ -1,24 +1,24 @@
 'use strict';
 
-import nodevu from '@nodevu/core';
+import getMajorNodeReleases from './majorNodeReleases.mjs';
 
 // Gets the appropriate release status for each major release
-const getNodeReleaseStatus = (now, support) => {
-  const { endOfLife, ltsStart, currentStart } = support;
+const getNodeReleaseStatus = (latest, eol) => {
+  const now = new Date();
 
-  if (endOfLife && now >= new Date(endOfLife)) {
-    return 'End-of-life';
+  if (eol && now >= new Date(eol)) {
+    return 'EOL';
   }
 
-  if (ltsStart && now >= new Date(ltsStart)) {
+  if (latest.lts.isLts) {
     return 'LTS';
   }
 
-  if (currentStart && now >= new Date(currentStart)) {
-    return 'Current';
+  if (latest.alpha.isAlpha) {
+    return 'Alpha';
   }
 
-  return 'Pending';
+  return 'Current';
 };
 
 /**
@@ -27,51 +27,42 @@ const getNodeReleaseStatus = (now, support) => {
  *
  * @returns {Promise<Array<import('../../types').NodeRelease>>}
  */
-const generateReleaseData = () => {
-  return nodevu({ fetch: fetch }).then(nodevuOutput => {
-    // Filter out those without documented support
-    // Basically those not in schedule.json
-    const majors = Object.values(nodevuOutput).filter(major => !!major.support);
+const generateReleaseData = async () => {
+  const majors = await getMajorNodeReleases();
 
-    const nodeReleases = Promise.all(
-      majors.map(async major => {
-        const [latestVersion] = Object.values(major.releases);
+  return majors.map(([, major]) => {
+    const versions = Object.values(major.releases);
+    const latestVersion = versions[0];
+    const initialVersion = versions[versions.length - 1];
 
-        const support = {
-          currentStart: major.support.phases.dates.start,
-          ltsStart: major.support.phases.dates.lts,
-          maintenanceStart: major.support.phases.dates.maintenance,
-          endOfLife: major.support.phases.dates.end,
-        };
+    const { maintenance, end } = major.support.phases.dates;
 
-        // Get the major release status based on our Release Schedule
-        const status = getNodeReleaseStatus(new Date(), support);
+    // Get the major release status based on our Release Schedule
+    const status = getNodeReleaseStatus(latestVersion, end);
 
-        return {
-          ...support,
-          status,
-          major: latestVersion.semver.major,
-          version: latestVersion.semver.raw,
-          versionWithPrefix: `v${latestVersion.semver.raw}`,
-          codename: major.support.codename || '',
-          isLts: status === 'LTS',
-          npm: latestVersion.dependencies.npm || '',
-          v8: latestVersion.dependencies.v8 || '',
-          releaseDate: latestVersion.releaseDate || '',
-          modules: latestVersion.modules.version || '',
-        };
-      })
-    );
+    const minorVersions = Object.entries(major.releases).map(([, release]) => ({
+      modules: release.modules.version || '',
+      npm: release.dependencies.npm || '',
+      releaseDate: release.releaseDate,
+      v8: release.dependencies.v8,
+      version: release.semver.raw,
+      versionWithPrefix: `v${release.semver.raw}`,
+    }));
 
-    // nodevu returns duplicated v0.x versions (v0.12, v0.10, ...).
-    // This behavior seems intentional as the case is hardcoded in nodevu,
-    // see https://github.com/cutenode/nodevu/blob/0c8538c70195fb7181e0a4d1eeb6a28e8ed95698/core/index.js#L24.
-    // This line ignores those duplicated versions and takes the latest
-    // v0.x version (v0.12.18). It is also consistent with the legacy
-    // nodejs.org implementation.
-    return nodeReleases.then(releases =>
-      releases.filter(r => r.major !== 0 || r.version === '0.12.18')
-    );
+    return {
+      status,
+      isMaintenance: status === 'LTS' && new Date() >= new Date(maintenance),
+      major: latestVersion.semver.major,
+      version: latestVersion.semver.raw,
+      versionWithPrefix: `v${latestVersion.semver.raw}`,
+      codename: major.support.codename || '',
+      npm: latestVersion.dependencies.npm || '',
+      v8: latestVersion.dependencies.v8,
+      latestReleaseDate: latestVersion.releaseDate,
+      initialReleaseDate: initialVersion.releaseDate,
+      modules: latestVersion.modules.version || '',
+      minorVersions,
+    };
   });
 };
 

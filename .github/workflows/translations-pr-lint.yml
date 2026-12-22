@@ -13,8 +13,8 @@ on:
       - 'apps/site/pages/**/*.mdx'
       - '!apps/site/pages/en/**/*.md'
       - '!apps/site/pages/en/**/*.mdx'
-      - 'packages/i18n/locales/*.json'
-      - '!packages/i18n/locales/en.json'
+      - 'packages/i18n/src/locales/*.json'
+      - '!packages/i18n/src/locales/en.json'
       - 'apps/site/snippets/**/*.bash'
       - '!apps/site/snippets/en/**/*.bash'
 
@@ -23,8 +23,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-permissions:
-  actions: read
+permissions: {}
 
 jobs:
   comment_on_translation_pr:
@@ -42,18 +41,18 @@ jobs:
 
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@0080882f6c36860b6ba35c610c98ce87d4e2f26f # v2.10.2
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
 
-      - uses: thollander/actions-comment-pull-request@e2c37e53a7d2227b61585343765f73a9ca57eda9 # v3.0.0
+      - uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3.0.1
         with:
           message: |
             > [!NOTE]\
             > Your Pull Request seems to be updating **Translations** of the Node.js Website.
             >
             > Whilst we appreciate your intent; Any Translation update should be done through our [Crowdin Project](https://crowdin.com/project/nodejs-web).
-            > We recommend giving a read on our [Translation Guidelines](https://github.com/nodejs/nodejs.org/blob/main/TRANSLATION.md).
+            > We recommend giving a read on our [Translation Guidelines](https://github.com/nodejs/nodejs.org/blob/main/docs/translation.md).
             >
             > Thank you!
           comment-tag: use_crowdin

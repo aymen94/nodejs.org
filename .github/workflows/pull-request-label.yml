@@ -18,9 +18,11 @@ defaults:
     # This ensures that the working directory is the root of the repository
     working-directory: ./
 
-permissions:
-  # This permission is required by `actions-ecosystem/action-remove-label`
-  pull-requests: write
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   # This Job removes the `github_actions:pull-request` label after it got applied
@@ -29,9 +31,12 @@ jobs:
   remove_pull_request_label:
     name: Remove Pull Request Label
     runs-on: ubuntu-latest
+    permissions:
+      # Required by `actions-ecosystem/action-remove-label` to remove labels
+      pull-requests: write
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@0080882f6c36860b6ba35c610c98ce87d4e2f26f # v2.10.2
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
 

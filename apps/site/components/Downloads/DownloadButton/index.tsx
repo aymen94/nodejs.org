@@ -1,14 +1,11 @@
-'use client';
-
 import { CloudArrowDownIcon } from '@heroicons/react/24/outline';
 import classNames from 'classnames';
-import type { FC, PropsWithChildren } from 'react';
 
-import Button from '@/components/Common/Button';
-import { useClientContext } from '@/hooks';
-import type { NodeRelease } from '@/types';
-import { getNodeDownloadUrl } from '@/util/getNodeDownloadUrl';
-import { getUserPlatform } from '@/util/getUserPlatform';
+import Button from '#site/components/Common/Button';
+import { getNodeDownloadUrl } from '#site/util/url';
+
+import type { NodeRelease } from '#site/types';
+import type { FC, PropsWithChildren } from 'react';
 
 import styles from './index.module.css';
 
@@ -18,10 +15,8 @@ const DownloadButton: FC<PropsWithChildren<DownloadButtonProps>> = ({
   release: { versionWithPrefix },
   children,
 }) => {
-  const { os, bitness, architecture } = useClientContext();
-
-  const platform = getUserPlatform(architecture, bitness);
-  const downloadLink = getNodeDownloadUrl(versionWithPrefix, os, platform);
+  // The OS is only known in the browser, so this links to the source tarball
+  const downloadLink = getNodeDownloadUrl({ versionWithPrefix });
 
   return (
     <>

@@ -1,19 +1,19 @@
 'use client';
 
-import type { FC, PropsWithChildren } from 'react';
-import { useContext } from 'react';
+import { use } from 'react';
 
-import Link from '@/components/Link';
-import LinkWithArrow from '@/components/LinkWithArrow';
-import { BASE_CHANGELOG_URL } from '@/next.constants.mjs';
-import { ReleaseContext } from '@/providers/releaseProvider';
+import LinkWithArrow from '#site/components/Common/LinkWithArrow';
+import { BASE_CHANGELOG_URL } from '#site/next.constants.mjs';
+import { ReleaseContext } from '#site/providers/releaseProvider';
+
+import type { FC, PropsWithChildren } from 'react';
 
 const ChangelogLink: FC<PropsWithChildren> = ({ children }) => {
-  const { release } = useContext(ReleaseContext);
+  const { release } = use(ReleaseContext);
 
   return (
-    <LinkWithArrow asChild>
-      <Link href={`${BASE_CHANGELOG_URL}${release.version}`}>{children}</Link>
+    <LinkWithArrow href={`${BASE_CHANGELOG_URL}${release.version}`}>
+      {children}
     </LinkWithArrow>
   );
 };

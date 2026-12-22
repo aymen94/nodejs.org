@@ -5,74 +5,124 @@ updates:
     schedule:
       interval: monthly
     labels:
+      - 'dependencies'
+      - 'github_actions'
       - 'github_actions:pull-request'
+      - 'auto-merge'
     commit-message:
-      prefix: meta
+      prefix: chore(deps)
+    cooldown:
+      default-days: 7
+    groups:
+      # Fallback group for all minor/patch updates
+      actions:
+        update-types:
+          - patch
+          - minor
     open-pull-requests-limit: 10
+
   - package-ecosystem: npm
     directory: '/'
     versioning-strategy: increase
     schedule:
       interval: monthly
     labels:
+      - 'dependencies'
+      - 'javascript'
       - 'github_actions:pull-request'
+      - 'auto-merge'
     commit-message:
-      prefix: meta
+      prefix: chore(deps)
+    cooldown:
+      default-days: 7
     groups:
       lint:
         patterns:
-          - '@typescript-eslint/*'
-          - 'eslint'
-          - 'typescript-eslint'
-          - 'eslint-*'
           - '@eslint/*'
-          - 'stylelint'
-          - 'stylelint-*'
+          - '@typescript-eslint/*'
+          - acorn
+          - eslint
+          - eslint-*
+          - lint-staged
+          - prettier
+          - prettier-*
+          - stylelint
+          - stylelint-*
+          - typescript-eslint
+          - unified
         exclude-patterns:
           - 'eslint-plugin-storybook'
-      storybook:
-        patterns:
-          - 'storybook'
-          - '@storybook/*'
-          - 'eslint-plugin-storybook'
-      testing:
-        patterns:
-          - '@testing-library/*'
-          - '@types/testing-library*'
-          - '@types/jest'
-          - 'jest'
-          - 'jest-*'
-      next-js:
-        patterns:
-          - 'next'
-          - 'eslint-config-next'
-          - '@next/eslint-plugin-next'
-          - 'next-*'
-          - '@vercel/*'
+          - 'prettier-plugin-tailwindcss'
       mdx:
         patterns:
           - '@vcarl/remark-headings'
+          - '@shikijs/*'
           - '@mdx-js/*'
-          - 'rehype-*'
-          - 'remark-*'
+          - hast-util-*
+          - rehype-*
+          - remark-*
+          - shiki
+          - sval
+          - unist-util-*
+          - vfile
+          - vfile-*
+          - reading-time
+          - twoslash
+      orama:
+        patterns:
+          - '@orama/*'
+          - '@oramacloud/*'
+      radix:
+        patterns:
+          - '@radix-ui/*'
       react:
         patterns:
           - 'react'
           - 'react-dom'
           - '@types/react'
-          - '@types/react-dom'
-      tailwind:
+      storybook:
+        patterns:
+          - 'storybook'
+          - '@storybook/*'
+          - 'eslint-plugin-storybook'
+      styling:
         patterns:
           - '@savvywombat/tailwindcss-grid-areas'
-          - '@tailwindcss/container-queries'
+          - '@tailwindcss/*'
           - 'prettier-plugin-tailwindcss'
           - 'tailwindcss'
-      orama:
+      testing:
         patterns:
-          - '@orama/*'
-          - '@oramacloud/*'
+          - '@testing-library/*'
+          - '@reporters/*'
+          - global-jsdom
+          - jsdom
+          - tsx
+      vercel:
+        patterns:
+          - '@next/*'
+          - '@opentelemetry/*'
+          - '@vercel/*'
+          - next
+          - next-*
+          - turbo
+      # Fallback groups for all other minor/patch updates
+      production:
+        dependency-type: production
+        update-types:
+          - patch
+          - minor
+      development:
+        dependency-type: development
+        update-types:
+          - patch
+          - minor
     ignore:
-      # Manually update major versions of @types/node with the version specified within .nvmrc
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
-    open-pull-requests-limit: 10
+      # @vercel/otel 2.x peers on these packages at <0.300.0
+      - dependency-name: '@opentelemetry/instrumentation'
+        versions: ['>=0.300.0']
+      - dependency-name: '@opentelemetry/sdk-logs'
+        versions: ['>=0.300.0']
+    open-pull-requests-limit: 20

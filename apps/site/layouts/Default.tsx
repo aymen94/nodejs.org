@@ -1,23 +1,26 @@
-import type { FC, PropsWithChildren } from 'react';
+import Article from '@node-core/ui-components/Containers/Article';
 
-import WithFooter from '@/components/withFooter';
-import WithNavBar from '@/components/withNavBar';
-import WithSidebar from '@/components/withSidebar';
-import ArticleLayout from '@/layouts/Article';
+import Footer from '#site/components/Footer';
+import NavBar from '#site/components/NavBar';
+import Sidebar from '#site/components/Sidebar';
+
+import type { FC, PropsWithChildren } from 'react';
 
 const DefaultLayout: FC<PropsWithChildren> = ({ children }) => (
   <>
-    <WithNavBar />
+    <NavBar />
 
-    <ArticleLayout>
-      <WithSidebar navKeys={[]} />
+    <Article>
+      <Sidebar navKeys={[]} />
 
       <div>
-        <main>{children}</main>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
       </div>
-    </ArticleLayout>
+    </Article>
 
-    <WithFooter />
+    <Footer />
   </>
 );
 

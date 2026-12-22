@@ -1,57 +1,60 @@
-import type { DownloadSnippet } from '@/types/downloads';
-import type { NodeRelease } from '@/types/releases';
-import type { UserOS, UserPlatform } from '@/types/userOS';
+import type { DownloadSnippet } from '#site/types/download';
+import type { NodeRelease } from '#site/types/releases';
+import type { OperatingSystem, Platform } from '#site/types/userAgent';
 
 export type InstallationMethod =
   | 'NVM'
+  | 'NVMWINDOWS'
   | 'FNM'
   | 'BREW'
-  | 'DEVBOX'
   | 'DOCKER'
-  | 'CHOCO';
+  | 'CHOCO'
+  | 'N'
+  | 'ASDF'
+  | 'VP'
+  | 'ZEROINSTALL';
 export type PackageManager = 'NPM' | 'YARN' | 'PNPM';
 
 // Items with a pipe/default value mean that they are auto inferred
 // during runtime and do not have necessarily a consistent initial value
-export interface ReleaseState {
+export type ReleaseState = {
   version: string;
-  os: UserOS | 'LOADING';
-  platform: UserPlatform | '';
+  os: OperatingSystem | 'LOADING';
+  platform: Platform | '';
   installMethod: InstallationMethod | '';
   packageManager: PackageManager;
-}
+};
 
 export type ReleaseAction =
   | { type: 'SET_VERSION'; payload: string }
-  | { type: 'SET_OS'; payload: UserOS }
-  | { type: 'SET_PLATFORM'; payload: UserPlatform }
+  | { type: 'SET_OS'; payload: OperatingSystem }
+  | { type: 'SET_PLATFORM'; payload: Platform }
   | { type: 'SET_INSTALL_METHOD'; payload: InstallationMethod }
   | { type: 'SET_MANAGER'; payload: PackageManager };
 
-export interface ReleaseDispatchActions {
+export type ReleaseDispatchActions = {
   setVersion: (version: string) => void;
-  setOS: (os: UserOS) => void;
-  setPlatform: (bitness: UserPlatform) => void;
+  setOS: (os: OperatingSystem) => void;
+  setPlatform: (bitness: Platform) => void;
   setInstallMethod: (installMethod: InstallationMethod) => void;
   setPackageManager: (packageManager: PackageManager) => void;
-}
+};
 
-export interface ReleasesContextType {
+export type ReleasesContextType = {
   releases: Array<NodeRelease>;
   snippets: Array<DownloadSnippet>;
-}
+};
 
-export interface ReleaseContextType
-  extends ReleaseState,
-    ReleaseDispatchActions {
+export type ReleaseContextType = {
   release: NodeRelease;
-}
+} & ReleaseState &
+  ReleaseDispatchActions;
 
-export interface ReleasesProviderProps {
+export type ReleasesProviderProps = {
   releases: Array<NodeRelease>;
   snippets: Array<DownloadSnippet>;
-}
+};
 
-export interface ReleaseProviderProps {
+export type ReleaseProviderProps = {
   initialRelease?: NodeRelease;
-}
+};

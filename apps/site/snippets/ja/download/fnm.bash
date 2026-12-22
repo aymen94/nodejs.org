@@ -4,8 +4,11 @@ ${props.os === 'WIN' ?
   'curl -o- https://fnm.vercel.app/install | bash'
 }
 
-# Node.jsをダウンロードしてインストールする：
-fnm install ${props.release.major}
+# シェルを再起動する代わりに実行する
+${props.os === 'WIN' ?
+  'fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression' :
+  'export PATH="$HOME/.local/share/fnm:$PATH"\neval "$(fnm env)"'
+}
 
-# Node.jsのバージョンを確認する：
-node -v # "${props.release.versionWithPrefix}"が表示される。
+# Node.jsをダウンロードしてインストールする：
+fnm install --use ${props.release.major}

@@ -1,9 +1,10 @@
 import { RssIcon } from '@heroicons/react/24/solid';
 import { useTranslations } from 'next-intl';
-import type { FC } from 'react';
 
-import Link from '@/components/Link';
-import { siteConfig } from '@/next.json.mjs';
+import Link from '#site/components/Link';
+import { siteConfig } from '#site/next.json.mjs';
+
+import type { FC } from 'react';
 
 import styles from './index.module.css';
 
@@ -21,6 +22,7 @@ const BlogHeader: FC<BlogHeaderProps> = ({ category }) => {
         {t('layouts.blog.title')}
         <Link
           href={`/feed/${currentFile}`}
+          locale="en"
           aria-label={t('components.blog.blogHeader.rssLink')}
         >
           <RssIcon />

@@ -19,18 +19,38 @@ Or get a prebuilt Node.js® for <Release.OperatingSystemDropdown /> running a <R
 
 </section>
 
-<section>
+<section className='mb-2'>
 
-Read the <Release.ChangelogLink>changelog</Release.ChangelogLink> for this version.
+Read the <Release.ChangelogLink>changelog</Release.ChangelogLink> or <Release.BlogPostLink>blog post</Release.BlogPostLink> for this version.
 
-Read the <Release.BlogPostLink>blog post</Release.BlogPostLink> for this version.
+Learn more about [Node.js releases](/about/previous-releases), including the release schedule and LTS status.
 
 Learn how to <LinkWithArrow href="https://github.com/nodejs/node#verifying-binaries">verify</LinkWithArrow> signed SHASUMS.
 
-Learn how to <LinkWithArrow href="https://github.com/nodejs/node/blob/main/BUILDING.md#building-nodejs-on-supported-platforms">build Node.js</LinkWithArrow> from source.
+On Windows, use the Windows Installer (`.msi`) for system-wide installations
+when possible. If you use a `.zip` or `.7z` archive for a system-wide
+installation, extract Node.js to a directory that is not writable by untrusted
+users. Avoid leaving the installation directory with permissions that allow
+other authenticated users to create or modify files in that directory.
+
+Looking for Node.js source? Download a signed <Release.DownloadLink kind="source">Node.js source</Release.DownloadLink> tarball.
 
 Check out our <LinkWithArrow href="https://nodejs.org/download/nightly/">nightly</LinkWithArrow> binaries or
-all <Link href="/about/previous-releases#looking-for-the-latest-release-of-a-version-branch">previous releases</Link>
+all <Link href="/download/archive/current">previous releases</Link>
 or the <LinkWithArrow href="https://unofficial-builds.nodejs.org/download/">unofficial</LinkWithArrow> binaries for other platforms.
 
+</section>
+
+---
+
+<section className="mt-3">
+  <h2 className='text-center'>Proudly supported by the partners below:</h2>
+
+  <span className="text-center">
+    We are able to serve Node.js's downloads and maintain our infrastructure
+    proudly due to the support of these partners, <Link href="/about/partners">and more</Link>.
+  </span>
+  <div className='mt-4'>
+    <PartnersList size="large" category="infrastructure" length={3} sort="weight" />
+  </div>
 </section>
